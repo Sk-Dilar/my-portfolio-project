@@ -25,8 +25,8 @@ const About = () => {
             <span className="text-white inline-block w-12 h-1 bg-white rounded-full" />
             About Me
           </span>
-          <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-black leading-[0.9] tracking-tighter uppercase mb-8 text-black">
-            Passionate<br/>about <span className="text-white">building</span><br/>the web
+          <h2 className="font-heading text-3xl md:text-5xl lg:text-6xl font-black leading-[0.9] tracking-tighter uppercase mb-8 text-black">
+            Passionate<br className="hidden md:block"/> about <span className="text-white">building</span><br className="hidden md:block"/> the web
           </h2>
           <p className="text-base md:text-lg text-white/90 font-medium leading-[1.8] mb-10 max-w-lg">
             Full Stack Developer with <strong className="text-black font-black">2 years of hands-on experience</strong> in the MERN stack and Next.js.

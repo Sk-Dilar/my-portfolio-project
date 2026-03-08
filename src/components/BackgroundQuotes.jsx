@@ -1,3 +1,5 @@
+import { useState, useEffect } from 'react';
+
 // Scattered handwritten coding quotes across the entire page background
 const quotes = [
   { text: '"First, solve the problem. Then, write the code."', author: '— John Johnson' },
@@ -14,8 +16,6 @@ const quotes = [
   { text: '"Every great developer got there by solving problems they were unqualified to solve."', author: '— Patrick McKenzie' },
 ];
 
-// Fixed random-ish positions spread across page height (in %)
-// Using deterministic pseudo-random values so they don't jump on re-render
 const positions = [
   { top: 8,  left: 5,  rotate: -2  },
   { top: 14, left: 58, rotate: 1.5 },
@@ -32,6 +32,17 @@ const positions = [
 ];
 
 const BackgroundQuotes = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   return (
     <div
       className="fixed inset-0 pointer-events-none select-none z-0 overflow-hidden"
@@ -39,23 +50,35 @@ const BackgroundQuotes = () => {
     >
       {quotes.map((q, i) => {
         const pos = positions[i];
+        if (!pos) return null;
+
+        // On mobile, hide every other quote to reduce clutter
+        if (isMobile && i % 2 !== 0) return null;
+
+        // On mobile, push quotes more to the edges to avoid text overlap
+        let horizontalPos = pos.left;
+        if (isMobile) {
+          horizontalPos = pos.left < 50 ? 2 : 75; // Stay very left or very right
+        }
+
         return (
           <div
             key={i}
+            className="transition-all duration-1000"
             style={{
               position: 'absolute',
               top: `${pos.top}%`,
-              left: `${pos.left}%`,
+              left: `${horizontalPos}%`,
               transform: `rotate(${pos.rotate}deg)`,
-              maxWidth: '280px',
+              maxWidth: isMobile ? '120px' : '280px', // Narrower on mobile
             }}
           >
             <p
               style={{
                 fontFamily: "'Caveat', cursive",
-                fontSize: '16px',
+                fontSize: isMobile ? '12px' : '16px', // Smaller on mobile
                 fontWeight: 900,
-                color: 'rgba(0,0,0,0.4)',
+                color: 'rgba(0,0,0,0.4)', 
                 textDecoration: 'underline',
                 textDecorationColor: 'rgba(0,0,0,0.4)',
                 textUnderlineOffset: '3px',
@@ -68,10 +91,10 @@ const BackgroundQuotes = () => {
             <p
               style={{
                 fontFamily: "'Caveat', cursive",
-                fontSize: '10px',
+                fontSize: isMobile ? '8px' : '10px',
                 fontWeight: 600,
                 color: 'rgba(0,0,0,0.3)',
-                margin: '4px 0 0 0',
+                margin: '3px 0 0 0',
                 textTransform: 'uppercase',
                 letterSpacing: '1px'
               }}

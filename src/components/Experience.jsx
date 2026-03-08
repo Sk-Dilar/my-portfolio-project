@@ -21,7 +21,7 @@ const Experience = () => {
             <span className="inline-block w-12 h-1 bg-white rounded-full" />
             Experience
           </span>
-          <h2 className="font-heading text-4xl md:text-5xl lg:text-7xl font-black leading-[0.9] tracking-tighter uppercase mb-6 text-black">
+          <h2 className="font-heading text-3xl md:text-5xl lg:text-7xl font-black leading-[0.9] tracking-tighter uppercase mb-6 text-black">
             Where I've <span className="text-white">worked</span>
           </h2>
           <p className="text-base md:text-lg text-white/90 font-medium leading-[1.8] max-w-xl">

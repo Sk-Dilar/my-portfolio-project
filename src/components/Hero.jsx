@@ -13,7 +13,7 @@ const SurpriseToast = ({ onClose }) => (
   >
     <span className="text-2xl mt-0.5">🎁</span>
     <p className="text-white text-sm font-medium leading-relaxed flex-1">
-      Psst! Try clicking the moving glowing ring for a surprise!
+      Psst! Try clicking the moving glowing dot for a surprise!
     </p>
     <button
       onClick={onClose}
@@ -153,12 +153,14 @@ const Hero = () => {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
       >
- <span className="text-xs ml-2">HELLO, I'M</span>
-        <h1 className="font-heading text-5xl md:text-8xl font-black uppercase text-white leading-[0.85] tracking-tighter mb-4">
-          SK <br/> Dilar.
+        <span className="text-[10px] md:text-xs tracking-[4px] font-bold text-white/60 mb-2">HELLO, I'M</span>
+        <h1 className="font-heading text-4xl md:text-8xl font-black uppercase text-white leading-[0.85] tracking-tighter mb-4">
+          SK <br className="hidden md:block"/> Dilar.
         </h1>
-         <span className="text-xs mb-12">Full Stack Developer with 2 years of hands-on experience <br/>in the MERN stack and Next.js.
-Building scalable web apps with <br/>clean code and performance optimization.</span>
+         <span className="text-sm md:text-base font-medium text-white/90 leading-relaxed mb-8 md:mb-12 max-w-sm">
+           Full Stack Developer with 2 years of hands-on experience in the MERN stack and Next.js.
+           Building scalable web apps with clean code and performance optimization.
+         </span>
         <div className="flex flex-col md:flex-row gap-8 md:gap-16 text-white text-xs md:text-sm font-bold uppercase tracking-widest mt-auto">
           <div className="flex flex-col gap-1">
             <span className="opacity-60 mb-1 text-[10px]">Role</span>
@@ -205,36 +207,54 @@ Building scalable web apps with <br/>clean code and performance optimization.</s
         transition={{ duration: 0.8, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
       >
         <div
-          className="relative cursor-pointer"
+          className="relative group/hero-ball"
           style={{ width: 'fit-content' }}
-          onClick={() => setShowModal(true)}
         >
+          {/* Outer Ring (Purely visual) */}
           <div
-            className="ring-dot pointer-events-none absolute rounded-full border border-white/20 animate-ring-rotate"
-            style={{
-              width: 'calc(100% + 80px)', height: 'calc(100% + 80px)',
-              top: '50%', left: '50%',
-              transform: 'translate(-50%, -50%)',
-            }}
-          />
-          <div
-            className="pointer-events-none absolute rounded-full border border-white/20"
+            className="absolute rounded-full border border-white/10 pointer-events-none"
             style={{
               width: 'calc(100% + 120px)', height: 'calc(100% + 120px)',
               top: '50%', left: '50%',
               transform: 'translate(-50%, -50%)',
             }}
           />
-
+          
+          {/* Rotating Container (No pointer events) */}
           <div
-            className="relative w-[260px] h-[260px] md:w-[340px] md:h-[340px] rounded-full overflow-hidden border-[3px] border-black hero-image-border flex items-center justify-center transition-transform duration-300 hover:scale-[1.03] shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
-            onClick={(e) => e.stopPropagation()}
-            style={{ cursor: 'default' }}
+            className="ring-dot absolute rounded-full border border-white/20 animate-ring-rotate pointer-events-none"
+            style={{
+              width: 'calc(100% + 80px)', height: 'calc(100% + 80px)',
+              top: '50%', left: '50%',
+              transform: 'translate(-50%, -50%)',
+              zIndex: 10
+            }}
+          >
+            {/* The Actual Clickable Dot */}
+            <div 
+              className="absolute w-5 h-5 bg-white rounded-full cursor-pointer pointer-events-auto hover:scale-125 transition-transform duration-200"
+              style={{
+                top: '-10px',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                boxShadow: '0 0 20px #fff, 0 0 40px rgba(255, 255, 255, 0.6)'
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowModal(true);
+              }}
+            />
+          </div>
+
+          {/* Photo Container */}
+          <div
+            className="relative w-[260px] h-[260px] md:w-[340px] md:h-[340px] rounded-full overflow-hidden border-[3px] border-black hero-image-border flex items-center justify-center transition-transform duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
+            style={{ zIndex: 5, pointerEvents: 'none' }} // Ensure photo doesn't intercept clicks meant for the orbital dot
           >
             <img
               src="/my_photo.png"
               alt="SK Dilar"
-              className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-500"
+              className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-500 scale-[1.01]"
               onError={(e) => {
                 e.target.style.display = 'none';
                 e.target.parentElement.querySelector('.photo-fallback').style.display = 'flex';
