@@ -6,7 +6,7 @@ const MarqueeText = () => {
   ];
 
   return (
-    <div className="overflow-hidden whitespace-nowrap py-7 border-t border-b border-white/[0.06] bg-white/[0.02]">
+    <div className="overflow-hidden whitespace-nowrap py-7 border-t border-b border-white/[0.06] bg-black">
       <div className="inline-flex animate-marquee">
         {[...items, ...items].map((item, i) => (
           <span key={i} className="inline-flex items-center gap-4 px-8 font-heading text-xl md:text-2xl font-semibold text-slate-600 uppercase tracking-[2px]">

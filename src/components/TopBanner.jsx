@@ -16,15 +16,15 @@ const TopBanner = () => {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: -50, opacity: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="fixed top-0 left-0 w-full h-10 bg-[#1d4ed8] z-[1001] flex items-center overflow-hidden"
+        className="fixed top-0 left-0 w-full h-10 bg-white z-[1001] flex items-center overflow-hidden"
       >
         <div className="flex whitespace-nowrap animate-marquee items-center h-full">
           {[...items, ...items].map((text, i) => (
             <div key={i} className="flex items-center">
-              <span className="text-white font-black italic text-sm tracking-widest px-4">
+              <span className="text-black font-black italic text-sm tracking-widest px-4">
                 {text}
               </span>
-              <div className="w-2.5 h-2.5 bg-white rounded-full mx-2 flex-shrink-0"></div>
+              <div className="w-2.5 h-2.5 bg-black rounded-full mx-2 flex-shrink-0"></div>
             </div>
           ))}
         </div>

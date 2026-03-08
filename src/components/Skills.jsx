@@ -34,7 +34,7 @@ const skillCategories = [
       { name: 'Postman', icon: <SiPostman /> },
       { name: 'SSR / SEO', icon: null },
       { name: 'REST APIs', icon: null },
-      { name: 'AI Assistants', icon: null },
+      { name: 'AI', icon: null },
     ],
   },
 ];
@@ -42,37 +42,39 @@ const skillCategories = [
 const Skills = () => {
   return (
     <section id="skills" className="py-20 md:py-32 px-5 md:px-20 lg:px-28 relative">
-      <div className="absolute top-1/3 -left-10 w-[350px] h-[350px] rounded-full bg-accent-cyan/[0.05] blur-[120px] pointer-events-none" />
-
-      <div className="max-w-[1000px] mx-auto">
+      <div className="max-w-[1200px] mx-auto">
         <AnimatedSection>
-          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[3px] uppercase text-accent-cyan mb-5">
-            <span className="inline-block w-8 h-0.5 bg-gradient-to-r from-accent-cyan to-accent-purple rounded" />
+          <span className="inline-flex items-center gap-3 text-xs font-black tracking-[3px] uppercase text-white mb-6">
+            <span className="inline-block w-12 h-1 bg-white rounded-full" />
             Skills
           </span>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-5">
-            My <span className="gradient-text">tech stack</span>
+          <h2 className="font-heading text-4xl md:text-5xl lg:text-7xl font-black leading-[0.9] tracking-tighter uppercase mb-6 text-black">
+            My <span className="text-white">tech stack</span>
           </h2>
-          <p className="text-base text-slate-400 max-w-[550px] leading-[1.8]">
+          <p className="text-base md:text-lg text-white/90 font-medium leading-[1.8] max-w-xl">
             Technologies and tools I use to bring ideas to life.
           </p>
         </AnimatedSection>
 
-        <div className="flex flex-col gap-12 mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mt-16">
           {skillCategories.map((cat, ci) => (
-            <AnimatedSection key={cat.title} delay={0.1 * ci}>
-              <h3 className="font-heading text-xs font-semibold text-slate-500 uppercase tracking-[2px] mb-5">{cat.title}</h3>
-              <div className="flex flex-wrap gap-3">
+            <AnimatedSection key={cat.title} delay={0.1 * ci} className="flex flex-col">
+              <h3 className="font-heading text-xl md:text-2xl font-black text-black uppercase tracking-tight mb-8 pb-4 border-b-4 border-black inline-block self-start">
+                {cat.title}
+              </h3>
+              <div className="flex flex-col gap-3">
                 {cat.skills.map((skill, si) => (
                   <AnimatedSection
                     key={skill.name}
                     delay={0.05 * si}
-                    className="inline-flex items-center gap-2.5 px-6 py-3 bg-white/[0.03] border border-white/[0.06]
-                      rounded-full text-sm font-medium text-white cursor-default transition-all duration-400
-                      hover:border-accent-cyan/30 hover:bg-white/[0.05] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(6,182,212,0.1)]"
+                    className="group flex items-center justify-between px-6 py-4 bg-black rounded-[1rem] transition-all duration-400 hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(0,0,0,0.5)] cursor-default overflow-hidden relative"
                   >
-                    {skill.icon && <span className="text-lg text-accent-cyan flex items-center">{skill.icon}</span>}
-                    {skill.name}
+                    <div className="absolute top-0 left-0 w-1.5 h-full bg-white transform origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-400" />
+                    
+                    <span className="font-heading text-base font-bold text-white uppercase tracking-wider pl-2">
+                      {skill.name}
+                    </span>
+                    {skill.icon && <span className="text-2xl text-white/40 group-hover:text-white transition-colors">{skill.icon}</span>}
                   </AnimatedSection>
                 ))}
               </div>

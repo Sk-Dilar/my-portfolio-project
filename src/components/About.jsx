@@ -10,49 +10,48 @@ const About = () => {
 
   const infoCards = [
     { icon: <FiBriefcase />, title: 'Current Role', text: 'Associate Software Engineer at Idiosys Tech Pvt. Ltd.' },
-    { icon: <FiBook />, title: 'Education', text: 'BSc (Honours) — Narasinha Dutt College, University of Calcutta • CGPA: 7.29/10' },
+    { icon: <FiBook />, title: 'Education', text: 'BSc (Honours) — Narasinha Dutt College, University of Calcutta' },
     { icon: <FiMapPin />, title: 'Location', text: 'Kolkata, India' },
-    { icon: <FiAward />, title: 'Specialization', text: 'Scalable web applications, performance optimization, and modern software development' },
+    { icon: <FiAward />, title: 'Specialization', text: 'Scalable web applications, performance optimization' },
   ];
 
   return (
     <section id="about" className="py-20 md:py-32 px-5 md:px-20 lg:px-28 relative">
-      <div className="absolute top-1/2 right-0 w-[400px] h-[400px] rounded-full bg-accent-purple/[0.07] blur-[120px] pointer-events-none" />
-
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-start">
+        
         {/* Left */}
         <AnimatedSection>
-          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[3px] uppercase text-accent-cyan mb-5">
-            <span className="inline-block w-8 h-0.5 bg-gradient-to-r from-accent-cyan to-accent-purple rounded" />
+          <span className="inline-flex items-center gap-3 text-xs font-black tracking-[3px] uppercase text-white mb-6">
+            <span className="text-white inline-block w-12 h-1 bg-white rounded-full" />
             About Me
           </span>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-5">
-            Passionate about <span className="gradient-text">building</span> the web
+          <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-black leading-[0.9] tracking-tighter uppercase mb-8 text-black">
+            Passionate<br/>about <span className="text-white">building</span><br/>the web
           </h2>
-          <p className="text-base text-slate-400 leading-[1.9] mb-8">
-            Full Stack Developer with <strong className="text-white">2 years of hands-on experience</strong> in the MERN stack and Next.js.
-            Skilled in building <strong className="text-white">scalable web applications</strong>, collaborating closely with cross-functional teams,
-            and quickly adapting to new technologies. Passionate about clean code, performance optimization, and continuous learning in modern software development.
+          <p className="text-base md:text-lg text-white/90 font-medium leading-[1.8] mb-10 max-w-lg">
+            Full Stack Developer with <strong className="text-black font-black">2 years of hands-on experience</strong> in the MERN stack and Next.js.
+            Skilled in building scalable web applications, collaborating closely with teams,
+            and quickly adapting to new tech.
           </p>
           <div className="grid grid-cols-3 gap-4 md:gap-6">
             {stats.map((stat) => (
-              <AnimatedSection key={stat.label} delay={0.1} className="text-center p-5 md:p-6 bg-white/[0.03] border border-white/[0.06] rounded-2xl transition-all duration-400 hover:border-accent-cyan/30 hover:bg-white/[0.05] hover:-translate-y-1 cursor-default">
-                <div className="font-heading text-3xl md:text-4xl font-bold gradient-text">{stat.number}</div>
-                <div className="text-xs text-slate-500 mt-1 uppercase tracking-wider">{stat.label}</div>
+              <AnimatedSection key={stat.label} delay={0.1} className="text-center p-5 md:p-6 bg-black rounded-2xl transition-all duration-400 hover:bg-black/70 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] cursor-default">
+                <div className="font-heading text-4xl md:text-5xl font-black text-white">{stat.number}</div>
+                <div className="text-[10px] text-white/60 mt-2 font-bold uppercase tracking-widest">{stat.label}</div>
               </AnimatedSection>
             ))}
           </div>
         </AnimatedSection>
 
         {/* Right */}
-        <AnimatedSection delay={0.2} direction="left" className="flex flex-col gap-4">
+        <AnimatedSection delay={0.2} direction="left" className="flex flex-col gap-5 mt-4 lg:mt-0">
           {infoCards.map((card, i) => (
-            <AnimatedSection key={card.title} delay={0.1 * (i + 1)} className="p-6 bg-white/[0.03] border border-white/[0.06] rounded-2xl transition-all duration-400 hover:border-accent-cyan/30 hover:translate-x-1 cursor-default">
-              <div className="flex items-center gap-3 mb-2.5">
-                <span className="text-accent-cyan text-lg">{card.icon}</span>
-                <span className="font-heading text-xs font-semibold text-accent-cyan uppercase tracking-[1.5px]">{card.title}</span>
+            <AnimatedSection key={card.title} delay={0.1 * (i + 1)} className="p-6 md:p-8 bg-black border border-black rounded-2xl transition-all duration-400 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] cursor-default group hover:bg-black/70">
+              <div className="flex items-center gap-4 mb-3">
+                <span className="text-white text-xl group-hover:scale-110 transition-transform">{card.icon}</span>
+                <span className="font-heading text-xs font-black text-white uppercase tracking-[2px]">{card.title}</span>
               </div>
-              <p className="text-sm text-slate-400 leading-[1.7]">{card.text}</p>
+              <p className="text-sm md:text-base font-medium text-white/80 leading-[1.6]">{card.text}</p>
             </AnimatedSection>
           ))}
         </AnimatedSection>

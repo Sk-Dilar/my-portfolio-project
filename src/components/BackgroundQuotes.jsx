@@ -53,11 +53,11 @@ const BackgroundQuotes = () => {
             <p
               style={{
                 fontFamily: "'Caveat', cursive",
-                fontSize: '14px',
-                fontWeight: 700,
-                color: 'rgba(6,182,212,0.15)',
+                fontSize: '16px',
+                fontWeight: 900,
+                color: 'rgba(0,0,0,0.4)',
                 textDecoration: 'underline',
-                textDecorationColor: 'rgba(6,182,212,0.13)',
+                textDecorationColor: 'rgba(0,0,0,0.4)',
                 textUnderlineOffset: '3px',
                 lineHeight: 1.5,
                 margin: 0,
@@ -68,10 +68,12 @@ const BackgroundQuotes = () => {
             <p
               style={{
                 fontFamily: "'Caveat', cursive",
-                fontSize: '11px',
-                fontWeight: 400,
-                color: 'rgba(139,92,246,0.12)',
-                margin: '2px 0 0 0',
+                fontSize: '10px',
+                fontWeight: 600,
+                color: 'rgba(0,0,0,0.3)',
+                margin: '4px 0 0 0',
+                textTransform: 'uppercase',
+                letterSpacing: '1px'
               }}
             >
               {q.author}
