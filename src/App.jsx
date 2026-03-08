@@ -21,7 +21,9 @@ function App() {
       
       <TopBanner />
       <Hero />
-      <MarqueeText />
+      <div className="relative z-20">
+        <MarqueeText />
+      </div>
       <About />
       <Experience />
       <Projects />

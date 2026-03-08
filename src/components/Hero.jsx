@@ -148,7 +148,7 @@ const Hero = () => {
       
       {/* ── Left Metadata (Van Holtz style) ── */}
       <motion.div 
-        className="absolute top-28 left-6 md:left-12 lg:left-20 z-20 flex flex-col pt-4"
+        className="absolute top-20 md:top-24 left-6 md:left-12 lg:left-20 z-20 flex flex-col pt-4"
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -162,17 +162,17 @@ Building scalable web apps with <br/>clean code and performance optimization.</s
         <div className="flex flex-col md:flex-row gap-8 md:gap-16 text-white text-xs md:text-sm font-bold uppercase tracking-widest mt-auto">
           <div className="flex flex-col gap-1">
             <span className="opacity-60 mb-1 text-[10px]">Role</span>
-            <span>Softwere Engineer</span>
+            <span>Software Engineer</span>
           </div>
           <div className="flex flex-col gap-1">
             <span className="opacity-60 mb-1 text-[10px]">Contact</span>
-            <a href="mailto:skdilar4@gmail.com" className="hover:text-black transition-colors">skdilar4@gmail.com</a>
+            <a href="mailto:skdilar4@gmail.com" className=" transition-colors">skdilar4@gmail.com</a>
           </div>
         </div>
       </motion.div>
 
       {/* ── Massive Rotating Dynamic Text ── */}
-      <div className="absolute inset-0 flex items-center justify-end overflow-hidden z-10 pointer-events-none pr-4 md:pr-10 lg:pr-20">
+      <div className="absolute inset-0 hidden md:flex items-center -mt-20 md:-mt-32 justify-end overflow-hidden z-10 pointer-events-none pr-4 md:pr-10 lg:pr-20">
         <motion.div 
           className="vh-heading-container"
           initial={{ opacity: 0, scale: 0.9 }}
@@ -210,7 +210,7 @@ Building scalable web apps with <br/>clean code and performance optimization.</s
           onClick={() => setShowModal(true)}
         >
           <div
-            className="ring-dot pointer-events-none absolute rounded-full border border-black/40 animate-ring-rotate"
+            className="ring-dot pointer-events-none absolute rounded-full border border-white/20 animate-ring-rotate"
             style={{
               width: 'calc(100% + 80px)', height: 'calc(100% + 80px)',
               top: '50%', left: '50%',
@@ -232,7 +232,7 @@ Building scalable web apps with <br/>clean code and performance optimization.</s
             style={{ cursor: 'default' }}
           >
             <img
-              src="/photo.jpg"
+              src="/my_photo.png"
               alt="SK Dilar"
               className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-500"
               onError={(e) => {

@@ -3,7 +3,7 @@ import { FiMail, FiPhone, FiLinkedin, FiSend } from 'react-icons/fi';
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-20 md:py-32 px-5 md:px-20 lg:px-28 relative">
+    <section id="contact" className="py-10 md:py-16 px-5 md:px-20 lg:px-28 relative">
       <div className="max-w-[1000px] mx-auto text-center relative z-10">
         <AnimatedSection>
           <span className="inline-flex items-center gap-3 text-xs font-black tracking-[3px] uppercase text-white mb-6 justify-center">

@@ -14,7 +14,7 @@ const experiences = [
 ];
 const Experience = () => {
   return (
-    <section id="experience" className="py-20 md:py-32 px-5 md:px-20 lg:px-28 relative">
+    <section id="experience" className="py-10 md:py-16 px-5 md:px-20 lg:px-28 relative">
       <div className="max-w-[1000px] mx-auto">
         <AnimatedSection>
           <span className="inline-flex items-center gap-3 text-xs font-black tracking-[3px] uppercase text-white mb-6">
@@ -35,7 +35,7 @@ const Experience = () => {
             <AnimatedSection
               key={i}
               delay={0.1 * i}
-              className="group relative flex flex-col md:flex-row gap-6 md:gap-12 p-8 md:p-10 bg-black rounded-[2rem] transition-all duration-500 hover:-translate-y-2 cursor-default hover:shadow-[0_30px_60px_rgba(0,0,0,0.5)] overflow-hidden"
+              className="premium-hover group relative flex flex-col md:flex-row gap-6 md:gap-12 p-8 md:p-10 bg-black rounded-[2rem] overflow-hidden"
             >
               {/* Accents */}
               <div className="absolute top-0 left-0 w-2 h-full bg-white transform origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-500" />

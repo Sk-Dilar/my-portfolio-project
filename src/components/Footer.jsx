@@ -8,7 +8,7 @@ const Footer = () => {
       <p className="text-xs text-slate-600">
         © {year} SK Dilar. Built with React & Tailwind CSS.
       </p>
-      <div className="flex gap-4">
+      {/* <div className="flex gap-4">
         {[
           { icon: <FiLinkedin />, href: 'https://www.linkedin.com/in/sk-dilar-a3a9b928b' },
           { icon: <FiMail />, href: 'mailto:skdilar4@gmail.com' },
@@ -24,7 +24,7 @@ const Footer = () => {
             {s.icon}
           </a>
         ))}
-      </div>
+      </div> */}
     </footer>
   );
 };

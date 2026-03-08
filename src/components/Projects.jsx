@@ -41,7 +41,7 @@ const projects = [
 
 const Projects = () => {
   return (
-    <section id="projects" className="py-20 md:py-32 px-5 md:px-20 lg:px-28 relative">
+    <section id="projects" className="py-10 md:py-16 px-5 md:px-20 lg:px-28 relative">
       <div className="max-w-[1200px] mx-auto">
         <AnimatedSection>
           <span className="inline-flex items-center gap-3 text-xs font-black tracking-[3px] uppercase text-white mb-6">
@@ -61,7 +61,7 @@ const Projects = () => {
             <AnimatedSection
               key={project.num}
               delay={0.08 * i}
-              className="relative p-8 md:p-10 bg-black rounded-[2rem] transition-all duration-500 hover:-translate-y-3 cursor-default hover:shadow-[0_30px_60px_rgba(0,0,0,0.5)] overflow-hidden group flex flex-col h-full"
+              className="premium-hover relative p-8 md:p-10 bg-black rounded-[2rem] overflow-hidden group flex flex-col h-full"
             >
               {/* Accents */}
               <div className="absolute top-0 left-0 w-full h-2 bg-white transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />

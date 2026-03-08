@@ -41,7 +41,7 @@ const skillCategories = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-20 md:py-32 px-5 md:px-20 lg:px-28 relative">
+    <section id="skills" className="py-10 md:py-16 px-5 md:px-20 lg:px-28 relative">
       <div className="max-w-[1200px] mx-auto">
         <AnimatedSection>
           <span className="inline-flex items-center gap-3 text-xs font-black tracking-[3px] uppercase text-white mb-6">
@@ -67,7 +67,7 @@ const Skills = () => {
                   <AnimatedSection
                     key={skill.name}
                     delay={0.05 * si}
-                    className="group flex items-center justify-between px-6 py-4 bg-black rounded-[1rem] transition-all duration-400 hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(0,0,0,0.5)] cursor-default overflow-hidden relative"
+                    className="premium-hover group flex items-center justify-between px-6 py-4 bg-black rounded-[1rem] overflow-hidden relative"
                   >
                     <div className="absolute top-0 left-0 w-1.5 h-full bg-white transform origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-400" />
                     

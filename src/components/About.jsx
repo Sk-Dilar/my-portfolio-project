@@ -16,7 +16,7 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="py-20 md:py-32 px-5 md:px-20 lg:px-28 relative">
+    <section id="about" className="pb-10 md:pb-16 pt-10 md:pt-20 px-5 md:px-20 lg:px-28 relative">
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-start">
         
         {/* Left */}
@@ -35,7 +35,7 @@ const About = () => {
           </p>
           <div className="grid grid-cols-3 gap-4 md:gap-6">
             {stats.map((stat) => (
-              <AnimatedSection key={stat.label} delay={0.1} className="text-center p-5 md:p-6 bg-black rounded-2xl transition-all duration-400 hover:bg-black/70 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] cursor-default">
+              <AnimatedSection key={stat.label} delay={0.1} className="premium-hover text-center p-5 md:p-6 bg-black rounded-2xl">
                 <div className="font-heading text-4xl md:text-5xl font-black text-white">{stat.number}</div>
                 <div className="text-[10px] text-white/60 mt-2 font-bold uppercase tracking-widest">{stat.label}</div>
               </AnimatedSection>
@@ -46,7 +46,7 @@ const About = () => {
         {/* Right */}
         <AnimatedSection delay={0.2} direction="left" className="flex flex-col gap-5 mt-4 lg:mt-0">
           {infoCards.map((card, i) => (
-            <AnimatedSection key={card.title} delay={0.1 * (i + 1)} className="p-6 md:p-8 bg-black border border-black rounded-2xl transition-all duration-400 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] cursor-default group hover:bg-black/70">
+            <AnimatedSection key={card.title} delay={0.1 * (i + 1)} className="premium-hover p-6 md:p-8 bg-black border border-black rounded-2xl group">
               <div className="flex items-center gap-4 mb-3">
                 <span className="text-white text-xl group-hover:scale-110 transition-transform">{card.icon}</span>
                 <span className="font-heading text-xs font-black text-white uppercase tracking-[2px]">{card.title}</span>

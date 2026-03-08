@@ -59,7 +59,17 @@ body::before {
   }
 
   .card-glow-hover:hover {
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    @apply -translate-y-2 scale-[1.02];
+    box-shadow: 0 20px 60px rgba(255, 255, 255, 0.1);
+  }
+
+  .premium-hover {
+    @apply transition-all duration-500 cursor-default;
+  }
+
+  .premium-hover:hover {
+    @apply -translate-y-2 scale-[1.02] bg-stone-950 border-white/30 !important;
+    box-shadow: 0 25px 50px -12px rgba(255, 255, 255, 0.2);
   }
 }
 
@@ -76,14 +86,14 @@ body::before {
 .ring-dot::before {
   content: '';
   position: absolute;
-  width: 10px;
-  height: 10px;
-  background: #000;
+  width: 12px;
+  height: 12px;
+  background: #fff;
   border-radius: 50%;
-  top: -5px;
+  top: -6px;
   left: 50%;
   transform: translateX(-50%);
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 20px #fff, 0 0 40px rgba(255, 255, 255, 0.6);
 }
 
 /* ===== TIMELINE LINE ===== */
